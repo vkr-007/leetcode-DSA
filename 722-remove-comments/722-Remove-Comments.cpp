@@ -6,7 +6,7 @@ public:
         string curr;
         for (auto x : source) {
             int n = x.size();
-            for (int i = 0; i < i < n; i++) {
+            for (int i = 0; i < n; i++) {
 
                 if (big_comment) {
                     if (i + 1 < n && x[i] == '*' && x[i + 1] == '/') {
@@ -17,15 +17,16 @@ public:
                     if (i + 1 < n && x[i] == '/' && x[i + 1] == '*') {
                         big_comment = true;
                         i++;
-                    } else if (+1 < n && x[i] == '/' && x[i + 1] == '/') {
+                    } else if (i+1 < n && x[i] == '/' && x[i + 1] == '/') {
                         break;
                     } else {
-                        cur += line[i];
+                        curr += x[i];
                     }
                 }
             }
-            if(!big_comment && !cur.empty(){
+            if(!big_comment && !curr.empty()){
                 ans.push_back(curr);
+                curr.clear();
             }
         }
         return ans;
