@@ -6,24 +6,21 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
 class Solution {
 public:
     int findBottomLeftValue(TreeNode* root) {
-         int ans=0;
-        if (root == NULL)
-            return ans;
 
         queue<TreeNode*> q;
         q.push(root);
-
+        TreeNode* temp;
         while (!q.empty()) {
 
-            TreeNode* temp = q.front();
+            temp = q.front();
             q.pop();
-                ans=temp->val;
 
             if (temp->right)
                 q.push(temp->right);
@@ -31,6 +28,6 @@ public:
                 q.push(temp->left);
         }
 
-        return ans;
+        return temp->val;
     }
 };
